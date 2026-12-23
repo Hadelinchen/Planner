@@ -1,0 +1,95 @@
+<Window x:Class="Planner.TaskEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aufgabe bearbeiten"
+        Width="820"
+        Height="760"
+        MinWidth="700"
+        MinHeight="650"
+        WindowStartupLocation="CenterOwner"
+        Background="#F8FAFC">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Aufgabe" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                <TextBlock Text="Titel" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="TitleBox" MaxLength="200" />
+                <TextBlock Text="Beschreibung" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="DescriptionBox"
+                         Height="100"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalContentAlignment="Top"
+                         VerticalScrollBarVisibility="Auto" />
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Verantwortlich" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="ResponsibleBox" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Priorität" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="PriorityBox" />
+                    </StackPanel>
+                </Grid>
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Fälligkeit" Style="{StaticResource FieldLabel}" />
+                        <DatePicker x:Name="DueDatePicker" Padding="6,4" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Aufgabenart" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="TypeBox" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Status" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="StatusBox" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Anhänge" Style="{StaticResource FieldLabel}" />
+                <TextBlock Text="Vorhandene Anhänge per Doppelklick öffnen. Neue Dateien und Links werden beim Speichern übernommen."
+                           Foreground="{StaticResource MutedBrush}"
+                           TextWrapping="Wrap" />
+                <DataGrid x:Name="AttachmentsGrid"
+                          Height="170"
+                          Margin="0,8,0,4"
+                          MouseDoubleClick="AttachmentsGrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                        <DataGridTextColumn Header="Typ" Binding="{Binding Kind}" Width="90" />
+                        <DataGridTextColumn Header="Ort / Link" Binding="{Binding DisplayLocation}" Width="2*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <WrapPanel>
+                    <Button Content="Datei anhängen" Click="AddFileButton_Click" />
+                    <TextBox x:Name="LinkBox" Width="330" ToolTip="HTTP- oder HTTPS-Link" />
+                    <Button Content="Link hinzufügen" Click="AddLinkButton_Click" />
+                    <Button Content="Auswahl entfernen" Click="RemoveAttachmentButton_Click" />
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Abbrechen" Click="CancelButton_Click" />
+            <Button Content="Speichern"
+                    Click="SaveButton_Click"
+                    Background="{StaticResource AccentBrush}"
+                    Foreground="White"
+                    FontWeight="SemiBold" />
+        </StackPanel>
+    </Grid>
+</Window>

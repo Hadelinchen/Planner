@@ -1,0 +1,66 @@
+<Window x:Class="Planner.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Planner-Einstellungen"
+        Width="760"
+        Height="640"
+        MinWidth="650"
+        MinHeight="540"
+        WindowStartupLocation="CenterOwner"
+        Background="#F8FAFC">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Einstellungen und Team" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                <TextBlock Text="Zentraler Ablageordner" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="CentralPathBox" ToolTip="Lokaler oder UNC-Pfad, beispielsweise \\server\freigabe\Planner" />
+                <TextBlock Text="Der Ordner enthält planner.db und den Unterordner attachments. Alle Teammitglieder benötigen Lese- und Schreibrechte."
+                           Foreground="{StaticResource MutedBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0,6,0,0" />
+                <Separator Margin="0,20" />
+                <StackPanel x:Name="TeamPanel">
+                    <TextBlock Text="Team und Einladungen" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                    <TextBlock x:Name="AdminHint"
+                               Text="Eingeladene Benutzer melden sich mit ihrem Windows-Benutzernamen an, beispielsweise DOMAIN\benutzer."
+                               Foreground="{StaticResource MutedBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,10" />
+                    <DataGrid x:Name="UsersGrid" Height="220">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Windows-Benutzer" Binding="{Binding UserName}" Width="*" />
+                            <DataGridTextColumn Header="Anzeigename" Binding="{Binding DisplayName}" Width="*" />
+                            <DataGridCheckBoxColumn Header="Administrator" Binding="{Binding IsAdmin}" Width="110" />
+                            <DataGridTextColumn Header="Hinzugefügt" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" Width="130" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Grid x:Name="InvitePanel" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="InviteUserBox" Grid.Column="0" ToolTip="Windows-Benutzername, beispielsweise DOMAIN\benutzer" />
+                        <TextBox x:Name="InviteDisplayNameBox" Grid.Column="2" ToolTip="Optionaler Anzeigename" />
+                        <Button Grid.Column="4" Content="Benutzer einladen" Click="InviteButton_Click" />
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Abbrechen" Click="CancelButton_Click" />
+            <Button x:Name="SaveButton"
+                    Content="Ordner speichern"
+                    Click="SaveButton_Click"
+                    Background="{StaticResource AccentBrush}"
+                    Foreground="White"
+                    FontWeight="SemiBold" />
+        </StackPanel>
+    </Grid>
+</Window>

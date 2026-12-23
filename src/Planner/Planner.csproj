@@ -9,4 +9,7 @@
     <AssemblyName>Planner</AssemblyName>
     <RootNamespace>Planner</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Planner.Core\Planner.Core.csproj" />
+  </ItemGroup>
 </Project>
