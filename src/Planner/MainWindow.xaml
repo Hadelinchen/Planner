@@ -1,14 +1,62 @@
 <Window x:Class="Planner.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Planner"
-        Width="1100"
-        Height="700"
-        WindowStartupLocation="CenterScreen">
-    <Grid>
-        <TextBlock Text="Planner"
-                   FontSize="32"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center" />
-    </Grid>
+        Title="Planner – IT-Aufgaben"
+        Width="1400"
+        Height="850"
+        MinWidth="1050"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9"
+        Loaded="Window_Loaded">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="IT-Aufgabenplaner" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+            <TextBlock x:Name="WorkspaceText" Margin="0,4,0,0" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Aktualisieren" Click="RefreshButton_Click" />
+            <Button Content="Einstellungen / Team" Click="SettingsButton_Click" />
+            <Button Content="Löschen" Click="DeleteButton_Click" />
+            <Button Content="Bearbeiten" Click="EditButton_Click" />
+            <Button Content="Neue Aufgabe"
+                    Click="NewButton_Click"
+                    Background="{StaticResource AccentBrush}"
+                    Foreground="White"
+                    FontWeight="SemiBold" />
+        </StackPanel>
+        <Border Background="White" CornerRadius="10" Padding="16" BorderBrush="#E2E8F0" BorderThickness="1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <WrapPanel Margin="0,0,0,12">
+                        <TextBox x:Name="SearchBox"
+                                 Width="230"
+                                 Margin="0,0,8,8"
+                                 ToolTip="Titel oder Beschreibung durchsuchen"
+                                 TextChanged="FilterChanged" />
+                        <ComboBox x:Name="ResponsibleFilter" Width="180" Margin="0,0,8,8" SelectionChanged="FilterChanged" />
+                        <ComboBox x:Name="PriorityFilter" Width="130" Margin="0,0,8,8" SelectionChanged="FilterChanged" />
+                        <ComboBox x:Name="TypeFilter" Width="150" Margin="0,0,8,8" SelectionChanged="FilterChanged" />
+                        <ComboBox x:Name="StatusFilter" Width="130" Margin="0,0,8,8" SelectionChanged="FilterChanged" />
+                        <CheckBox x:Name="OnlyMineCheck" Content="Nur meine Aufgaben" Checked="FilterChanged" Unchecked="FilterChanged" />
+                        <CheckBox x:Name="OverdueCheck" Content="Nur überfällige" Checked="FilterChanged" Unchecked="FilterChanged" />
+                        <ComboBox x:Name="SortBox" Width="160" Margin="8,0,4,8" SelectionChanged="FilterChanged" />
+                        <CheckBox x:Name="AscendingCheck" Content="Aufsteigend" IsChecked="True" Checked="FilterChanged" Unchecked="FilterChanged" />
+                    </WrapPanel>
+                    <TextBlock x:Name="TaskCountText" Margin="2,0,0,8" Foreground="{StaticResource MutedBrush}" />
+                </StackPanel>
+                <DataGrid x:Name="TasksGrid" MouseDoubleClick="TasksGrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Titel" Binding="{Binding Title}" Width="2*" />
+                        <DataGridTextColumn Header="Verantwortlich" Binding="{Binding Responsible}" Width="180" />
+                        <DataGridTextColumn Header="Priorität" Binding="{Binding Priority}" Width="100" />
+                        <DataGridTextColumn Header="Fällig" Binding="{Binding DueDate, StringFormat=dd.MM.yyyy}" Width="110" />
+                        <DataGridTextColumn Header="Aufgabenart" Binding="{Binding TaskType}" Width="130" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110" />
+                        <DataGridTextColumn Header="Anhänge" Binding="{Binding AttachmentCount}" Width="80" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </DockPanel>
 </Window>
